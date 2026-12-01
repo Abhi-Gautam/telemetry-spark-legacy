@@ -36,3 +36,12 @@ lazy val root = (project in file("."))
       case _                                    => MergeStrategy.first
     }
   )
+
+assembly / mainClass := Some("demo.telemetry.Main")
+assembly / assemblyJarName := "telemetry-spark-legacy.jar"
+assembly / assemblyMergeStrategy := {
+  case PathList("META-INF", "services", _*) => MergeStrategy.concat
+  case PathList("META-INF", _*)              => MergeStrategy.discard
+  case "reference.conf"                      => MergeStrategy.concat
+  case _                                     => MergeStrategy.first
+}
